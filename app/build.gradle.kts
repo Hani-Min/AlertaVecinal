@@ -84,4 +84,6 @@ dependencies {
     // Paso 4) Koin (inyección de dependencias)
     implementation(libs.koin.android)
     implementation(libs.koin.androidx.compose)
+
+    testImplementation(libs.kotlinx.coroutines.test)
 }
