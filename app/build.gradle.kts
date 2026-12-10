@@ -80,4 +80,8 @@ dependencies {
     implementation(libs.supabase.auth)
     implementation(libs.supabase.storage)
     implementation(libs.ktor.client.okhttp)
+
+    // Paso 4) Koin (inyección de dependencias)
+    implementation(libs.koin.android)
+    implementation(libs.koin.androidx.compose)
 }
