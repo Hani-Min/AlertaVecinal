@@ -15,8 +15,9 @@ class RemoteIncidentDataSource(private val client: SupabaseClient) {
         return client.from("incidents").select().decodeList<IncidentDto>()
     }
 
+    // Inserta o actualiza: si un reintento repite el envío, no se duplica
     suspend fun insert(incident: IncidentDto) {
-        client.from("incidents").insert(incident)
+        client.from("incidents").upsert(incident)
     }
 
     // Registra la confirmación; el trigger de Supabase suma 1 al contador
