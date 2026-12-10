@@ -77,4 +77,4 @@ flowchart TB
 
 ## Equipo
 - Parte A (arquitectura, datos, nube, DI, pruebas): Karla Edith Mejía Antonio
-- Parte B (pantallas, mapa, cámara): *Dulce Maria Rodríguez García *
+- Parte B (pantallas, mapa, cámara): Dulce Maria Rodríguez García 
