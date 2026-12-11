@@ -85,6 +85,7 @@ import org.osmdroid.views.overlay.Marker
 fun MapScreen(
     onNavigateToNewReport: () -> Unit = {},
     onNavigateToSettings: () -> Unit = {},
+    onNavigateToDetail: (String) -> Unit = {},
     viewModel: MapViewModel = koinViewModel()
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -364,7 +365,8 @@ fun MapScreen(
                 uiState.selectedReport?.let { report ->
                     ReportDetailCard(
                         report = report,
-                        onClose = { viewModel.onEvent(MapUiEvent.SelectReport(null)) }
+                        onClose = { viewModel.onEvent(MapUiEvent.SelectReport(null)) },
+                        onNavigateToDetail = { onNavigateToDetail(report.id) }
                     )
                 }
             }
@@ -375,7 +377,8 @@ fun MapScreen(
 @Composable
 private fun ReportDetailCard(
     report: IncidentReport,
-    onClose: () -> Unit
+    onClose: () -> Unit,
+    onNavigateToDetail: () -> Unit
 ) {
     Card(
         shape = RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp),
@@ -437,7 +440,7 @@ private fun ReportDetailCard(
                 horizontalArrangement = Arrangement.End
             ) {
                 OutlinedButton(
-                    onClick = { /* Acción futura para ver detalle completo */ }
+                    onClick = onNavigateToDetail
                 ) {
                     Text("Ver detalle")
                 }

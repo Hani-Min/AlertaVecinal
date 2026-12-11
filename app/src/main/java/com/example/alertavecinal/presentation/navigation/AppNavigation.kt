@@ -12,10 +12,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
 import com.example.alertavecinal.presentation.auth.AuthScreen
+import com.example.alertavecinal.presentation.detail.DetailScreen
 import com.example.alertavecinal.presentation.map.MapScreen
 import com.example.alertavecinal.presentation.newreport.NewReportScreen
 
@@ -24,6 +27,9 @@ object Screen {
     const val MAP = "map"
     const val NEW_REPORT = "new_report"
     const val SETTINGS = "settings"
+    const val DETAIL = "detail/{reportId}"
+
+    fun detailRoute(reportId: String) = "detail/$reportId"
 }
 
 @Composable
@@ -49,11 +55,24 @@ fun AppNavigation(
         composable(Screen.MAP) {
             MapScreen(
                 onNavigateToNewReport = { navController.navigate(Screen.NEW_REPORT) },
-                onNavigateToSettings = { navController.navigate(Screen.SETTINGS) }
+                onNavigateToSettings = { navController.navigate(Screen.SETTINGS) },
+                onNavigateToDetail = { reportId ->
+                    navController.navigate(Screen.detailRoute(reportId))
+                }
             )
         }
         composable(Screen.NEW_REPORT) {
             NewReportScreen(
+                onNavigateBack = { navController.popBackStack() }
+            )
+        }
+        composable(
+            route = Screen.DETAIL,
+            arguments = listOf(
+                navArgument("reportId") { type = NavType.StringType }
+            )
+        ) {
+            DetailScreen(
                 onNavigateBack = { navController.popBackStack() }
             )
         }
