@@ -17,6 +17,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.example.alertavecinal.presentation.auth.AuthScreen
 import com.example.alertavecinal.presentation.map.MapScreen
+import com.example.alertavecinal.presentation.newreport.NewReportScreen
 
 object Screen {
     const val AUTH = "auth"
@@ -52,7 +53,9 @@ fun AppNavigation(
             )
         }
         composable(Screen.NEW_REPORT) {
-            ProvisionalScreen(title = "Pantalla de Nuevo Reporte (Provisional)")
+            NewReportScreen(
+                onNavigateBack = { navController.popBackStack() }
+            )
         }
         composable(Screen.SETTINGS) {
             ProvisionalScreen(title = "Pantalla de Ajustes (Provisional)")

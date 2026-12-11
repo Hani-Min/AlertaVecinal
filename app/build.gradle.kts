@@ -94,5 +94,8 @@ dependencies {
     implementation(libs.play.services.location)
     implementation(libs.osmdroid.android)
 
+    // Carga de imágenes (Vista previa)
+    implementation(libs.coil.compose)
+
     testImplementation(libs.kotlinx.coroutines.test)
 }
