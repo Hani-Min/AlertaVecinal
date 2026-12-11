@@ -1,16 +1,6 @@
 package com.example.alertavecinal.presentation.navigation
 
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
@@ -21,6 +11,7 @@ import com.example.alertavecinal.presentation.auth.AuthScreen
 import com.example.alertavecinal.presentation.detail.DetailScreen
 import com.example.alertavecinal.presentation.map.MapScreen
 import com.example.alertavecinal.presentation.newreport.NewReportScreen
+import com.example.alertavecinal.presentation.settings.SettingsScreen
 
 object Screen {
     const val AUTH = "auth"
@@ -77,26 +68,13 @@ fun AppNavigation(
             )
         }
         composable(Screen.SETTINGS) {
-            ProvisionalScreen(title = "Pantalla de Ajustes (Provisional)")
-        }
-    }
-}
-
-@Composable
-private fun ProvisionalScreen(title: String) {
-    Scaffold { innerPadding ->
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(innerPadding),
-            contentAlignment = Alignment.Center
-        ) {
-            Text(
-                text = title,
-                style = MaterialTheme.typography.headlineMedium,
-                color = MaterialTheme.colorScheme.primary,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.padding(16.dp)
+            SettingsScreen(
+                onNavigateBack = { navController.popBackStack() },
+                onSignedOut = {
+                    navController.navigate(Screen.AUTH) {
+                        popUpTo(0) { inclusive = true }
+                    }
+                }
             )
         }
     }
