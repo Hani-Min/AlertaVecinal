@@ -1,6 +1,16 @@
 package com.example.alertavecinal.presentation.navigation
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -11,6 +21,8 @@ import com.example.alertavecinal.presentation.map.MapScreen
 object Screen {
     const val AUTH = "auth"
     const val MAP = "map"
+    const val NEW_REPORT = "new_report"
+    const val SETTINGS = "settings"
 }
 
 @Composable
@@ -34,7 +46,36 @@ fun AppNavigation(
             )
         }
         composable(Screen.MAP) {
-            MapScreen()
+            MapScreen(
+                onNavigateToNewReport = { navController.navigate(Screen.NEW_REPORT) },
+                onNavigateToSettings = { navController.navigate(Screen.SETTINGS) }
+            )
+        }
+        composable(Screen.NEW_REPORT) {
+            ProvisionalScreen(title = "Pantalla de Nuevo Reporte (Provisional)")
+        }
+        composable(Screen.SETTINGS) {
+            ProvisionalScreen(title = "Pantalla de Ajustes (Provisional)")
+        }
+    }
+}
+
+@Composable
+private fun ProvisionalScreen(title: String) {
+    Scaffold { innerPadding ->
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(innerPadding),
+            contentAlignment = Alignment.Center
+        ) {
+            Text(
+                text = title,
+                style = MaterialTheme.typography.headlineMedium,
+                color = MaterialTheme.colorScheme.primary,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.padding(16.dp)
+            )
         }
     }
 }

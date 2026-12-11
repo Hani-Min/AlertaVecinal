@@ -2,12 +2,14 @@ package com.example.alertavecinal.di
 
 import com.example.alertavecinal.data.local.AlertaVecinalDatabase
 import com.example.alertavecinal.data.local.PreferencesRepositoryImpl
+import com.example.alertavecinal.data.location.LocationTrackerImpl
 import com.example.alertavecinal.data.remote.AuthRepositoryImpl
 import com.example.alertavecinal.data.remote.RemoteIncidentDataSource
 import com.example.alertavecinal.data.remote.SupabaseProvider
 import com.example.alertavecinal.data.repository.IncidentRepositoryImpl
 import com.example.alertavecinal.domain.repository.AuthRepository
 import com.example.alertavecinal.domain.repository.IncidentRepository
+import com.example.alertavecinal.domain.repository.LocationTracker
 import com.example.alertavecinal.domain.repository.PreferencesRepository
 import com.example.alertavecinal.domain.usecase.ConfirmReportUseCase
 import com.example.alertavecinal.domain.usecase.CreateReportUseCase
@@ -28,6 +30,7 @@ val dataModule = module {
     single<IncidentRepository> { IncidentRepositoryImpl(get(), get()) }
     single<PreferencesRepository> { PreferencesRepositoryImpl(androidContext()) }
     single<AuthRepository> { AuthRepositoryImpl(get()) }
+    single<LocationTracker> { LocationTrackerImpl(androidContext()) }
 }
 
 // Paso 2) Capa domain: casos de uso
